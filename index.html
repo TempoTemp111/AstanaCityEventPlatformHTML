@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="app.title">Astana City Events Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #208080;
+      --secondary: #f0f8f8;
+      --text: #1a1a1a;
+      --text-light: #666666;
+      --border: #e0e0e0;
+      --success: #4caf50;
+      --error: #ff6b6b;
+      --bg: #ffffff;
+      --bg-light: #f5f5f5;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 1rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      color: var(--text-light);
+      font-weight: 600;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--secondary);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .user-area {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .user-info {
+      background: var(--secondary);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .role-badge {
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button {
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1a6666;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(32, 128, 128, 0.1);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-large {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2a9a9a 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .alert {
+      padding: 1rem 1.5rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    .alert.success {
+      background: rgba(76, 175, 80, 0.1);
+      border: 1px solid #4caf50;
+      color: #2e7d32;
+      display: block;
+    }
+
+    .alert.error {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid #ff6b6b;
+      color: #c62828;
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32, 128, 128, 0.1);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    .form-container {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      max-width: 600px;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .event-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-header {
+      background: var(--primary);
+      color: white;
+      padding: 1.5rem;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .event-status {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      width: fit-content;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-status.published {
+      background: rgba(76, 175, 80, 0.3);
+    }
+
+    .event-status.review {
+      background: rgba(255, 165, 0, 0.3);
+    }
+
+    .event-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .event-body {
+      padding: 1.5rem;
+    }
+
+    .event-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+
+    .event-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .event-price.free {
+      color: var(--success);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+    }
+
+    .table thead {
+      background: var(--bg-light);
+    }
+
+    .table th,
+    .table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table tr:hover {
+      background: var(--secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 1rem;
+      cursor: pointer;
+      color: var(--text-light);
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .filter-section {
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-section select {
+      min-width: 200px;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-menu {
+        flex-wrap: wrap;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo" data-i18n="header.logo">🏛️ Astana Events</div>
+      <div class="nav-menu" id="navMenu"></div>
+      <div class="user-area" id="userArea">
+        <button class="btn-secondary btn-small" onclick="showLoginModal()" data-i18n="auth.login">Login</button>
+        <button class="btn-primary btn-small" onclick="showRegisterModal()" data-i18n="auth.register">Register</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <label for="languageSelect" style="font-size:0.8rem; color:var(--text-light);" data-i18n="lang.label">
+          Lang:
+        </label>
+        <select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:0.2rem 0.4rem;">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="kz">KZ</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- AUTH SECTION -->
+    <section id="authSection" class="active">
+      <div class="hero">
+        <h1 data-i18n="hero.title">Welcome to Astana Events</h1>
+        <p data-i18n="hero.subtitle">Manage events in your city</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+          <button class="btn-primary" onclick="showLoginModal()" data-i18n="auth.login">Login</button>
+          <button class="btn-secondary" onclick="showRegisterModal()" data-i18n="auth.register">Register</button>
+        </div>
+      </div>
+      <div class="events-grid" id="publicEvents"></div>
+    </section>
+
+    <!-- DISCOVER SECTION -->
+    <section id="discover">
+      <div class="hero">
+        <h1 data-i18n="discover.title">Discover Events</h1>
+        <p data-i18n="discover.subtitle">Find events happening in Astana</p>
+      </div>
+
+      <div class="filter-section">
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <label style="margin:0; font-weight:600;" data-i18n="discover.filter.category">Filter by Category:</label>
+          <select id="categoryFilter" onchange="applyFilter()">
+            <option value="" data-i18n="discover.filter.all">All Categories</option>
+            <option value="Concert" data-i18n="category.concert">Concert</option>
+            <option value="Festival" data-i18n="category.festival">Festival</option>
+            <option value="Workshop" data-i18n="category.workshop">Workshop</option>
+            <option value="Competition" data-i18n="category.competition">Competition</option>
+            <option value="Conference" data-i18n="category.conference">Conference</option>
+            <option value="Exhibition" data-i18n="category.exhibition">Exhibition</option>
+          </select>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <label style="margin:0; font-weight:600;" data-i18n="discover.filter.dateFrom">Date from:</label>
+          <input type="date" id="dateFromFilter" onchange="applyFilter()" style="padding:0.35rem;" />
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <label style="margin:0; font-weight:600;" data-i18n="discover.filter.dateTo">Date to:</label>
+          <input type="date" id="dateToFilter" onchange="applyFilter()" style="padding:0.35rem;" />
+        </div>
+      </div>
+
+      <div class="events-grid" id="events"></div>
+    </section>
+
+    <!-- ORGANIZER SECTION -->
+    <section id="organizer">
+      <div class="form-container" style="margin-bottom: 3rem;">
+        <div class="form-title" data-i18n="organizer.create.title">Create New Event</div>
+        <div id="orgAlert" class="alert"></div>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="form-group">
+            <label data-i18n="organizer.form.eventTitle">Event Title *</label>
+            <input type="text" id="eventTitle" placeholder="Enter event name" data-i18n-placeholder="placeholder.eventTitle">
+          </div>
+          <div class="form-group">
+            <label data-i18n="organizer.form.category">Category *</label>
+            <select id="eventCategory">
+              <option value="" data-i18n="organizer.form.selectCategory">Select Category</option>
+              <option value="Concert" data-i18n="category.concert">Concert</option>
+              <option value="Festival" data-i18n="category.festival">Festival</option>
+              <option value="Workshop" data-i18n="category.workshop">Workshop</option>
+              <option value="Competition" data-i18n="category.competition">Competition</option>
+              <option value="Conference" data-i18n="category.conference">Conference</option>
+              <option value="Exhibition" data-i18n="category.exhibition">Exhibition</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="organizer.form.description">Description *</label>
+            <textarea id="eventDesc" placeholder="Describe your event" data-i18n-placeholder="placeholder.eventDescription"></textarea>
+          </div>
+          <div class="form-group">
+            <label data-i18n="organizer.form.dateTime">Date & Time *</label>
+            <input type="datetime-local" id="eventDate">
+          </div>
+          <div class="form-group">
+            <label data-i18n="organizer.form.venue">Venue/Location *</label>
+            <input type="text" id="eventVenue" placeholder="Enter venue address" data-i18n-placeholder="placeholder.venue">
+          </div>
+          <div class="form-group">
+            <label data-i18n="organizer.form.price">Ticket Price (0 for free) *</label>
+            <input type="number" id="eventPrice" min="0" step="0.01" value="0" placeholder="0.00">
+          </div>
+          <button type="button" class="btn-primary btn-large" onclick="handleCreateEvent()"
+            data-i18n="organizer.form.submit">Submit Event for Review</button>
+        </div>
+      </div>
+
+      <div style="background: var(--bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+        <h2 style="margin-bottom: 1.5rem;" data-i18n="organizer.myEvents.title">My Events</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th data-i18n="organizer.myEvents.col.event">Event</th>
+              <th data-i18n="organizer.myEvents.col.category">Category</th>
+              <th data-i18n="organizer.myEvents.col.status">Status</th>
+              <th data-i18n="organizer.myEvents.col.date">Date &amp; Time</th>
+              <th data-i18n="organizer.myEvents.col.registrations">Registrations</th>
+              <th data-i18n="organizer.myEvents.col.action">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="myEventsBody">
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-light);"
+                data-i18n="organizer.myEvents.empty">No events created yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3 data-i18n="organizer.ticketCheckin.title">Ticket Check-in</h3>
+        <p style="font-size: 0.9rem;" data-i18n="organizer.ticketCheckin.description">
+          Use any QR scanner app to scan a ticket. Paste the scanned code here to validate it.
+        </p>
+        <input id="checkinCode" type="text" placeholder="ACEP:ACEP-000123:1"
+          style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem;" />
+        <button class="btn-primary btn-small" onclick="validateTicketCode()" data-i18n="btn.validateTicket">
+          Validate Ticket
+        </button>
+        <div id="checkinResult" class="alert" style="display:none; margin-top:0.5rem;"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN SECTION -->
+    <section id="admin">
+      <div style="background: var(--bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+        <h2 style="margin-bottom: 1.5rem;" data-i18n="admin.title">Event Approvals</h2>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setAdminTab('pending')"
+            data-i18n="admin.tabs.pending">Pending</button>
+          <button class="tab-btn" onclick="setAdminTab('approved')" data-i18n="admin.tabs.approved">Approved</button>
+          <button class="tab-btn" onclick="setAdminTab('rejected')" data-i18n="admin.tabs.rejected">Rejected</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th data-i18n="admin.col.event">Event</th>
+              <th data-i18n="admin.col.organizer">Organizer</th>
+              <th data-i18n="admin.col.date">Date</th>
+              <th data-i18n="admin.col.status">Status</th>
+              <th data-i18n="admin.col.actions">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="adminTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 3rem;">
+        <h2 style="margin-bottom: 1.5rem;" data-i18n="admin.stats.title">Platform Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalEvents">0</div>
+            <div class="stat-label" data-i18n="admin.stats.totalEvents">Total Events</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="pendingCount">0</div>
+            <div class="stat-label" data-i18n="admin.stats.pendingReview">Pending Review</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="publishedCount">0</div>
+            <div class="stat-label" data-i18n="admin.stats.published">Published</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalUsers">0</div>
+            <div class="stat-label" data-i18n="admin.stats.totalUsers">Total Users</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard">
+      <h1 style="margin-bottom: 1.5rem;" data-i18n="dashboard.title">My Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="myRegCount">0</div>
+          <div class="stat-label" data-i18n="dashboard.stats.eventsRegistered">Events Registered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="upcomingCount">0</div>
+          <div class="stat-label" data-i18n="dashboard.stats.upcomingEvents">Upcoming Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="pastCount">0</div>
+          <div class="stat-label" data-i18n="dashboard.stats.pastEvents">Past Events</div>
+        </div>
+      </div>
+
+      <div
+        style="margin-top: 3rem; background: var(--bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+        <h2 style="margin-bottom: 1.5rem;" data-i18n="dashboard.tickets.title">My Tickets</h2>
+        <div id="ticketsContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 data-i18n="loginModal.title">Login to Your Account</h2>
+        <button class="close-btn" onclick="closeLoginModal()">X</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="loginModal.email">Email Address</label>
+        <input type="email" id="loginEmail">
+      </div>
+      <div class="form-group">
+        <label data-i18n="loginModal.password">Password</label>
+        <input type="password" id="loginPassword">
+      </div>
+      <div id="loginAlert" class="alert"></div>
+      <button type="button" class="btn-primary btn-large" onclick="handleLogin()" data-i18n="auth.login">Login</button>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 data-i18n="registerModal.title">Create New Account</h2>
+        <button class="close-btn" onclick="closeRegisterModal()">X</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="registerModal.firstName">First Name</label>
+        <input type="text" id="regFirstName">
+      </div>
+      <div class="form-group">
+        <label data-i18n="registerModal.lastName">Last Name</label>
+        <input type="text" id="regLastName">
+      </div>
+      <div class="form-group">
+        <label data-i18n="registerModal.email">Email Address</label>
+        <input type="email" id="regEmail">
+      </div>
+      <div class="form-group">
+        <label data-i18n="registerModal.password">Password</label>
+        <input type="password" id="regPassword" minlength="6">
+      </div>
+      <div class="form-group">
+        <label data-i18n="registerModal.roleLabel">I am a...</label>
+        <select id="regRole">
+          <option value="" data-i18n="registerModal.roleSelectPlaceholder">Select Role</option>
+          <option value="resident" data-i18n="registerModal.roleResident">Resident/Visitor</option>
+          <option value="organizer" data-i18n="registerModal.roleOrganizer">Event Organizer</option>
+        </select>
+      </div>
+      <div id="regAlert" class="alert"></div>
+      <button type="button" class="btn-primary btn-large" onclick="handleRegister()"
+        data-i18n="registerModal.submit">Create Account</button>
+    </div>
+  </div>
+
+  <!-- EVENT REGISTRATION MODAL -->
+  <div id="eventRegModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 data-i18n="eventRegModal.title">Register for Event</h2>
+        <button class="close-btn"
+          onclick="document.getElementById('eventRegModal').classList.remove('active')">X</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="eventRegModal.eventName">Event Name</label>
+        <input type="text" id="regEventName" readonly>
+      </div>
+      <div class="form-group">
+        <label data-i18n="eventRegModal.price">Price</label>
+        <input type="text" id="regEventPrice" readonly>
+      </div>
+      <div id="eventRegAlert" class="alert"></div>
+      <button type="button" class="btn-primary btn-large" onclick="handleEventRegister()"
+        data-i18n="eventRegModal.submit">Confirm Registration</button>
+    </div>
+  </div>
+
+  <!-- QR MODAL-->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeQRModal()">&times;</span>
+      <h3 data-i18n="qrModal.title">Your Ticket QR Code</h3>
+      <p id="qrText" style="font-size: 0.85rem; color: var(--text-light); word-break: break-all;"></p>
+      <canvas id="qrCanvas" style="margin-top: 1rem;"></canvas>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------------------------------------------------------------- -->
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/build/qrcode.min.js"></script>
+
+  <script>
+   //const API_BASE = 'http://localhost:3000/api';
+   const API_BASE = 'https://astanacityeventplatform.onrender.com/api';
+
+    let currentUser = null;
+    let currentAdminTab = 'pending';
+    let currentFilter = '';
+    let currentLang = localStorage.getItem('lang') || 'en';
+    let translations = {};
+
+    async function loadTranslations(lang) {
+      try {
+        const res = await fetch(`./lang/${lang}.json`);
+        if (!res.ok) throw new Error('Failed to load language file');
+        translations = await res.json();
+        applyTranslations();
+      } catch (err) {
+        console.error('Translation load error:', err);
+      }
+    }
+
+  function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const text = translations[key];
+        if (typeof text === 'string') {
+          el.textContent = text;
+        }
+      });
+
+      //placeholder translation
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const text = translations[key];
+        if (typeof text === 'string') {
+          el.placeholder = text;
+        }
+      });
+
+      // language selectro synchronization
+      const langSelect = document.getElementById('languageSelect');
+      if (langSelect) langSelect.value = currentLang;
+    }
+
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      loadTranslations(lang);
+    }
+
+    function applyFilter() {
+      const catSelect = document.getElementById('categoryFilter');
+      currentFilter = catSelect ? catSelect.value : '';
+      // dates are read directly in renderDiscoverEvents()
+      renderDiscoverEvents();
+    }
+
+
+    // ------------------ QR CODE HANDLING ------------------
+
+    // Build the encoded ticket code to put into the QR
+    function buildTicketCode(reg) {
+      // Format: ACEP:<ticketNumber>:<eventId>
+      return `ACEP:${reg.ticketNumber}:${reg.eventId}`;
+    }
+
+    // Show QR modal for a given ticket code
+    function showTicketQR(code) {
+      const modal = document.getElementById('qrModal');
+      const canvas = document.getElementById('qrCanvas');
+      const textEl = document.getElementById('qrText');
+
+      if (!modal || !canvas || !textEl) return;
+
+      // shows raw code below qr so can be done manual
+      textEl.textContent = code;
+
+      // Clear any previous drawing
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Use QRCode library (loaded from CDN)
+      QRCode.toCanvas(canvas, code, { width: 220, margin: 2 }, function (error) {
+        if (error) {
+          console.error('QR generation error', error);
+        }
+      });
+
+      modal.classList.add('active');
+    }
+
+    function closeQRModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    // ------------------ Storage ------------------
+
+    function saveUserToStorage(user) {
+      currentUser = user;
+      localStorage.setItem('currentUser', JSON.stringify(user));
+    }
+
+    function loadUserFromStorage() {
+      const raw = localStorage.getItem('currentUser');
+      if (!raw) return null;
+      try {
+        currentUser = JSON.parse(raw);
+        return currentUser;
+      } catch {
+        currentUser = null;
+        return null;
+      }
+    }
+
+    function clearUserFromStorage() {
+      localStorage.removeItem('currentUser');
+      currentUser = null;
+    }
+
+    // ------------------ UI helpers ------------------
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function showLoginModal() {
+      document.getElementById('loginModal').classList.add('active');
+      document.getElementById('loginAlert').style.display = 'none';
+    }
+
+    function closeLoginModal() {
+      const m = document.getElementById('loginModal');
+      m.classList.remove('active');
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginAlert').style.display = 'none';
+    }
+
+    function showRegisterModal() {
+      document.getElementById('registerModal').classList.add('active');
+      document.getElementById('regAlert').style.display = 'none';
+    }
+
+    function closeRegisterModal() {
+      const m = document.getElementById('registerModal');
+      m.classList.remove('active');
+      document.getElementById('regFirstName').value = '';
+      document.getElementById('regLastName').value = '';
+      document.getElementById('regEmail').value = '';
+      document.getElementById('regPassword').value = '';
+      document.getElementById('regRole').value = 'resident';
+      document.getElementById('regAlert').style.display = 'none';
+    }
+
+    // ------------------ Auth ------------------
+
+    async function handleLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const alertEl = document.getElementById('loginAlert');
+      alertEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.message || 'Login failed');
+        }
+
+        const data = await res.json();
+        saveUserToStorage(data.user);
+
+        alertEl.className = 'alert success';
+        alertEl.textContent = 'Login successful!';
+        alertEl.style.display = 'block';
+
+        setTimeout(() => {
+          closeLoginModal();
+          updateUI();
+        }, 500);
+      } catch (err) {
+        alertEl.className = 'alert error';
+        alertEl.textContent = err.message;
+        alertEl.style.display = 'block';
+      }
+    }
+
+    async function handleRegister() {
+      const firstName = document.getElementById('regFirstName').value;
+      const lastName = document.getElementById('regLastName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const role = document.getElementById('regRole').value;
+      const alertEl = document.getElementById('regAlert');
+      alertEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ firstName, lastName, email, password, role })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.message || 'Registration failed');
+        }
+
+        const data = await res.json();
+        saveUserToStorage(data.user);
+
+        alertEl.className = 'alert success';
+        alertEl.textContent = 'Account created successfully!';
+        alertEl.style.display = 'block';
+
+        setTimeout(() => {
+          closeRegisterModal();
+          updateUI();
+        }, 600);
+      } catch (err) {
+        alertEl.className = 'alert error';
+        alertEl.textContent = err.message;
+        alertEl.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      clearUserFromStorage();
+      updateUI();
+    }
+
+    // ------------------ Navigation ------------------
+
+    async function showNavSection(id) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (window.event && window.event.target) {
+        window.event.target.classList.add('active');
+      }
+
+      showSection(id);
+
+      if (id === 'discover') {
+        await renderDiscoverEvents();
+      } else if (id === 'organizer') {
+        await renderOrganizerEvents();
+      } else if (id === 'admin') {
+        await updateAdminPanel();
+      } else if (id === 'dashboard') {
+        await updateDashboard();
+      }
+    }
+
+    // ------------------ Public events ------------------
+
+    async function renderPublicEvents() {
+      const container = document.getElementById('publicEvents');
+      try {
+        const res = await fetch(`${API_BASE}/events?status=published`);
+        const data = await res.json();
+        const events = data.events || [];
+
+        if (!events.length) {
+          container.innerHTML =
+            '<div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--text-light);">No events published yet</div>';
+          return;
+        }
+
+        container.innerHTML = events.map(e => {
+          const dateStr = new Date(e.date).toLocaleString();
+          const priceLabel = e.price > 0 ? `${e.price} ₸` : 'Free';
+          return `
+            <div class="event-card">
+              <div class="event-header">
+                <span>${e.category}</span>
+                <h3 class="event-title">${e.title}</h3>
+              </div>
+              <div class="event-body">
+                <p>${e.desc}</p>
+                <div class="event-info">
+                  <div>📅 ${dateStr}</div>
+                  <div>📍 ${e.venue}</div>
+                </div>
+                <div class="event-price ${e.price === 0 ? 'free' : ''}">${priceLabel}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error(err);
+        container.innerHTML =
+          '<div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--text-light);">Failed to load events</div>';
+      }
+    }
+
+    // ------------------ Discover events ------------------
+
+    async function renderDiscoverEvents() {
+      const container = document.getElementById('events');
+
+      // read filters from DOM
+      const catSelect = document.getElementById('categoryFilter');
+      const fromInput = document.getElementById('dateFromFilter');
+      const toInput = document.getElementById('dateToFilter');
+
+      const category = catSelect ? catSelect.value : '';
+      const dateFrom = fromInput ? fromInput.value : '';
+      const dateTo = toInput ? toInput.value : '';
+
+      const params = new URLSearchParams();
+      params.set('status', 'published');
+
+      if (category) {
+        params.set('category', category);
+      }
+      if (dateFrom) {
+        params.set('dateFrom', dateFrom);
+      }
+      if (dateTo) {
+        params.set('dateTo', dateTo);
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/events?` + params.toString());
+        const data = await res.json();
+        const events = data.events || [];
+
+        if (!events.length) {
+          container.innerHTML =
+            '<div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--text-light);" data-i18n="messages.noEventsFound">No events found</div>';
+          return;
+        }
+
+        container.innerHTML = events.map(e => {
+          const dateStr = new Date(e.date).toLocaleString();
+          const priceLabel = e.price > 0 ? `${e.price} ₸` : 'Free';
+          const canRegister = currentUser && currentUser.role === 'resident';
+          return `
+        <div class="event-card">
+          <div class="event-header">
+            <span>${e.category}</span>
+            <h3 class="event-title">${e.title}</h3>
+          </div>
+          <div class="event-body">
+            <p>${e.desc}</p>
+            <div class="event-info">
+              <div>📅 ${dateStr}</div>
+              <div>📍 ${e.venue}</div>
+            </div>
+            <div class="event-footer">
+              <div class="event-price ${e.price === 0 ? 'free' : ''}">${priceLabel}</div>
+              ${canRegister
+              ? `<button class="btn-secondary btn-small" onclick="openEventReg(${e.id})" data-i18n="btn.register">Register</button>`
+              : ''
+            }
+            </div>
+          </div>
+        </div>
+      `;
+        }).join('');
+      } catch (err) {
+        console.error(err);
+        container.innerHTML =
+          '<div style="grid-column:1/-1;padding:2rem;text-align:center;color:var(--text-light);">Failed to load events</div>';
+      }
+    }
+
+
+    // ------------------ Organizer: create and my events ------------------
+
+    async function handleCreateEvent() {
+      if (!currentUser || currentUser.role !== 'organizer') {
+        alert('Only organizers can create events.');
+        return;
+      }
+
+      const title = document.getElementById('eventTitle').value;
+      const category = document.getElementById('eventCategory').value;
+      const desc = document.getElementById('eventDesc').value;
+      const date = document.getElementById('eventDate').value;
+      const venue = document.getElementById('eventVenue').value;
+      const price = document.getElementById('eventPrice').value;
+      const alertEl = document.getElementById('orgAlert');
+
+      if (alertEl) {
+        alertEl.style.display = 'none';
+        alertEl.className = 'alert';
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/events`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title,
+            category,
+            desc,
+            date,
+            venue,
+            price,
+            organizerId: currentUser.id
+          })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.message || 'Failed to create event.');
+        }
+
+        document.getElementById('eventTitle').value = '';
+        document.getElementById('eventCategory').value = '';
+        document.getElementById('eventDesc').value = '';
+        document.getElementById('eventDate').value = '';
+        document.getElementById('eventVenue').value = '';
+        document.getElementById('eventPrice').value = '0';
+
+        if (alertEl) {
+          alertEl.className = 'alert success';
+          alertEl.textContent = 'Event submitted for admin review.';
+          alertEl.style.display = 'block';
+        }
+
+        await renderOrganizerEvents();
+        await updateAdminPanel();
+      } catch (err) {
+        console.error(err);
+        if (alertEl) {
+          alertEl.className = 'alert error';
+          alertEl.textContent = err.message;
+          alertEl.style.display = 'block';
+        }
+      }
+    }
+
+    async function renderOrganizerEvents() {
+      const tbody = document.getElementById('myEventsBody');
+      if (!currentUser || currentUser.role !== 'organizer') {
+        tbody.innerHTML =
+          '<tr><td colspan="6" style="text-align: center; color: var(--text-light);" data-i18n="messages.noEvents">No events</td></tr>';
+        return;
+      }
+
+      try {
+        // use organizer email so seeded events always match
+        const params = new URLSearchParams();
+        params.set('organizerEmail', currentUser.email);
+
+        const res = await fetch(`${API_BASE}/events/mine?` + params.toString());
+        const data = await res.json();
+        const events = data.events || [];
+
+        if (!events.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" style="text-align: center; color: var(--text-light);" data-i18n="messages.noEventsCreated">No events created yet</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = events.map(e => {
+          const dateStr = new Date(e.date).toLocaleString();
+          const statusLabel = e.status === 'pending'
+            ? 'Pending'
+            : e.status === 'published'
+              ? 'Published'
+              : 'Rejected';
+          const regCount = typeof e.registrationCount === 'number'
+            ? e.registrationCount
+            : (e.registration_count || 0);
+
+          return `
+        <tr>
+          <td>${e.title}</td>
+          <td>${e.category}</td>
+          <td>${statusLabel}</td>
+          <td>${dateStr}</td>
+          <td>${regCount}</td>
+          <td>
+            <button class="btn-small btn-secondary" onclick="deleteOrganizerEvent(${e.id})" data-i18n="btn.delete">Delete</button>
+          </td>
+        </tr>
+      `;
+        }).join('');
+
+        applyTranslations()
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML =
+          '<tr><td colspan="6" style="text-align: center; color: var(--text-light);">Failed to load events</td></tr>';
+      }
+    }
+
+
+    async function deleteOrganizerEvent(eventId) {
+      if (!currentUser || currentUser.role !== 'organizer') return;
+      const ok = confirm('Delete this event? This cannot be undone.');
+      if (!ok) return;
+
+      try {
+        const res = await fetch(
+          `${API_BASE}/events/${eventId}?organizerId=${currentUser.id}`,
+          { method: 'DELETE' }
+        );
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          alert(body.message || 'Failed to delete event.');
+          return;
+        }
+
+        await renderOrganizerEvents();
+        await renderDiscoverEvents();
+        await updateAdminPanel();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to delete event.');
+      }
+    }
+
+    async function validateTicketCode() {
+      if (!currentUser || currentUser.role !== 'organizer') {
+        alert('Only organizers can validate tickets.');
+        return;
+      }
+
+      const input = document.getElementById('checkinCode');
+      const resultEl = document.getElementById('checkinResult');
+      if (!input || !resultEl) return;
+
+      const code = input.value.trim();
+      if (!code) {
+        resultEl.className = 'alert error';
+        resultEl.textContent = 'Please paste a ticket code.';
+        resultEl.style.display = 'block';
+        return;
+      }
+
+      resultEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_BASE}/tickets/validate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.valid === false && !data.alreadyUsed && !data.ticket) {
+          resultEl.className = 'alert error';
+          resultEl.textContent = data.message || 'Ticket validation failed.';
+          resultEl.style.display = 'block';
+          return;
+        }
+
+        // detail case handling
+        if (data.valid) {
+          // newly checked-in, success
+          const t = data.ticket || {};
+          const when = t.eventDate ? new Date(t.eventDate).toLocaleString() : '';
+          resultEl.className = 'alert success';
+          resultEl.innerHTML = `
+          ✅ Ticket valid and checked in.<br>
+          <strong>${t.eventTitle || 'Event'}</strong><br>
+          Ticket: ${t.ticketNumber || ''}<br>
+          Time: ${when} · ${t.eventVenue || ''}
+        `;
+          resultEl.style.display = 'block';
+        } else if (data.alreadyUsed) {
+          const t = data.ticket || {};
+          const usedAt = t.checkedInAt ? new Date(t.checkedInAt).toLocaleString() : '';
+          resultEl.className = 'alert error';
+          resultEl.innerHTML = `
+          ⚠ Ticket has already been used.<br>
+          <strong>${t.eventTitle || 'Event'}</strong><br>
+          Ticket: ${t.ticketNumber || ''}<br>
+          Checked-in at: ${usedAt || 'unknown'}
+        `;
+          resultEl.style.display = 'block';
+        } else {
+          resultEl.className = 'alert error';
+          resultEl.textContent = data.message || 'Ticket invalid.';
+          resultEl.style.display = 'block';
+        }
+      } catch (err) {
+        console.error('Ticket validate error', err);
+        resultEl.className = 'alert error';
+        resultEl.textContent = 'Server error during validation.';
+        resultEl.style.display = 'block';
+      }
+    }
+
+    // ------------------ Admin ------------------
+
+    async function updateAdminPanel() {
+      const totalEventsEl = document.getElementById('totalEvents');
+      const pendingCountEl = document.getElementById('pendingCount');
+      const publishedCountEl = document.getElementById('publishedCount');
+      const totalUsersEl = document.getElementById('totalUsers');
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/stats`);
+        const stats = await res.json();
+
+        totalEventsEl.textContent = stats.totalEvents ?? 0;
+        pendingCountEl.textContent = stats.pendingReview ?? 0;
+        publishedCountEl.textContent = stats.published ?? 0;
+        totalUsersEl.textContent = stats.totalUsers ?? 0;
+      } catch (err) {
+        console.error('Failed to load stats', err);
+        totalEventsEl.textContent = '–';
+        pendingCountEl.textContent = '–';
+        publishedCountEl.textContent = '–';
+        totalUsersEl.textContent = '–';
+      }
+
+      await renderAdminEvents();
+    }
+
+    async function renderAdminEvents() {
+      const tbody = document.getElementById('adminTableBody');
+
+      let status;
+      if (currentAdminTab === 'pending') status = 'pending';
+      else if (currentAdminTab === 'approved') status = 'published';
+      else if (currentAdminTab === 'rejected') status = 'rejected';
+
+      const params = new URLSearchParams();
+      if (status) params.set('status', status);
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/events?` + params.toString());
+        const data = await res.json();
+        const events = data.events || [];
+
+        if (!events.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center;color:var(--text-light);" data-i18n="messages.noEvents">No events</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = events.map(e => {
+          const dateStr = new Date(e.date).toLocaleString();
+          let actions = '';
+          if (e.status === 'pending') {
+            actions = `
+              <button class="btn-small btn-primary" onclick="approveEvent(${e.id})" data-i18n="btn.approve">Approve</button>
+              <button class="btn-small btn-secondary" onclick="rejectEvent(${e.id})" data-i18n="btn.reject">Reject</button>
+            `;
+          }
+          return `
+            <tr>
+              <td>${e.title}</td>
+              <td>${e.organizerName || 'Organizer'}</td>
+              <td>${dateStr}</td>
+              <td>${e.status}</td>
+              <td>${actions}</td>
+            </tr>
+          `;
+        }).join('');
+        applyTranslations()
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML =
+          '<tr><td colspan="5" style="text-align:center;color:var(--text-light);">Failed to load events</td></tr>';
+      }
+    }
+
+    function setAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('#admin .tab-btn').forEach(b => b.classList.remove('active'));
+      if (window.event && window.event.target) {
+        window.event.target.classList.add('active');
+      }
+      renderAdminEvents();
+    }
+
+    async function approveEvent(eventId) {
+      try {
+        const res = await fetch(`${API_BASE}/admin/events/${eventId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'published' })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          alert(body.message || 'Failed to approve event');
+          return;
+        }
+
+        await updateAdminPanel();
+        await renderDiscoverEvents();
+        await renderOrganizerEvents();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to approve event');
+      }
+    }
+
+    async function rejectEvent(eventId) {
+      const reason = prompt('Enter rejection reason:');
+      if (!reason) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/events/${eventId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'rejected', rejectionReason: reason })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          alert(body.message || 'Failed to reject event');
+          return;
+        }
+
+        await updateAdminPanel();
+        await renderOrganizerEvents();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to reject event');
+      }
+    }
+
+    // ------------------ Tickets / dashboard ------------------
+
+    async function openEventReg(eventId) {
+      if (!currentUser || currentUser.role !== 'resident') {
+        alert('Please log in as a resident to register for events.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/events/${eventId}`);
+        if (!res.ok) {
+          alert('Failed to load event details.');
+          return;
+        }
+        const data = await res.json();
+        const e = data.event;
+
+        document.getElementById('regEventName').value = e.title;
+        document.getElementById('regEventPrice').value =
+          e.price > 0 ? `${e.price} ₸` : 'Free';
+
+        const modal = document.getElementById('eventRegModal');
+        modal.dataset.eventId = String(e.id);
+        document.getElementById('eventRegAlert').style.display = 'none';
+        modal.classList.add('active');
+      } catch (err) {
+        console.error(err);
+        alert('Failed to open registration modal.');
+      }
+    }
+
+    async function handleEventRegister() {
+      const modal = document.getElementById('eventRegModal');
+      const eventId = Number(modal.dataset.eventId);
+      const alertEl = document.getElementById('eventRegAlert');
+
+      if (!currentUser || currentUser.role !== 'resident') {
+        alert('Please log in as a resident to register.');
+        return;
+      }
+      if (!eventId) {
+        alert('Missing event information.');
+        return;
+      }
+
+      alertEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_BASE}/events/${eventId}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: currentUser.id })
+        });
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.message || 'Registration failed.');
+        }
+
+        const data = await res.json();
+        alertEl.className = 'alert success';
+        alertEl.textContent = `Registration successful! Ticket: ${data.registration.ticketNumber}`;
+        alertEl.style.display = 'block';
+
+        await updateDashboard();
+
+        setTimeout(() => {
+          modal.classList.remove('active');
+        }, 800);
+      } catch (err) {
+        alertEl.className = 'alert error';
+        alertEl.textContent = err.message;
+        alertEl.style.display = 'block';
+      }
+    }
+
+    async function updateDashboard() {
+      if (!currentUser) return;
+
+      const myRegCountEl = document.getElementById('myRegCount');
+      const upcomingCountEl = document.getElementById('upcomingCount');
+      const pastCountEl = document.getElementById('pastCount');
+      const ticketsContainer = document.getElementById('ticketsContainer');
+
+      try {
+        const res = await fetch(`${API_BASE}/users/${currentUser.id}/registrations`);
+        const data = await res.json();
+        const regs = data.registrations || [];
+
+        const now = new Date();
+        let upcoming = 0;
+        let past = 0;
+
+        if (!regs.length) {
+          myRegCountEl.textContent = '0';
+          upcomingCountEl.textContent = '0';
+          pastCountEl.textContent = '0';
+          ticketsContainer.innerHTML =
+            '<p style="color:var(--text-light);" data-i18n="messages.noTickets">No tickets yet</p>';
+          applyTranslations();
+          return;
+        }
+
+        const cards = regs.map(r => {
+          const event = r.event;
+          const eventDate = new Date(event.date);
+          if (eventDate >= now) upcoming++;
+          else past++;
+
+          const dateStr = eventDate.toLocaleString();
+          const code = buildTicketCode(r);
+
+          return `
+            <div style="background: var(--secondary); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+              <strong>${event.title}</strong><br>
+              <small>${dateStr} · ${event.venue}</small><br>
+              <small>Ticket: ${r.ticketNumber}</small><br>
+              <button
+                class="btn-secondary btn-small"
+                style="margin-top: 0.4rem;"
+                onclick="showTicketQR('${code}')"
+                data-i18n="btn.showQR"
+              >
+                Show QR
+              </button>
+            </div>
+          `;
+        });
+
+        ticketsContainer.innerHTML = cards.join('');
+        myRegCountEl.textContent = regs.length;
+        upcomingCountEl.textContent = upcoming;
+        pastCountEl.textContent = past;
+
+        applyTranslations();
+
+      } catch (err) {
+        console.error('Failed to load registrations', err);
+        ticketsContainer.innerHTML =
+          '<p style="color:var(--text-light);">Failed to load tickets</p>';
+      }
+    }
+
+    // ------------------ Global UI update + boot ------------------
+
+    async function updateUI() {
+      const navMenu = document.getElementById('navMenu');
+      const userArea = document.getElementById('userArea');
+
+      if (currentUser) {
+        userArea.innerHTML = `
+          <div class="user-info">
+            <span><strong>${currentUser.firstName} ${currentUser.lastName}</strong></span>
+            <span class="role-badge">${currentUser.role.toUpperCase()}</span>
+          </div>
+          <button class="btn-secondary btn-small" onclick="logout()" data-i18n="auth.logout">Logout</button>
+        `;
+
+        let navButtons = `
+          <button class="nav-btn active" onclick="showNavSection('discover')" data-i18n="nav.browse">Browse Events</button>
+        `;
+        if (currentUser.role === 'organizer') {
+          navButtons += `<button class="nav-btn" onclick="showNavSection('organizer')" data-i18n="nav.organizer">Create Event</button>`;
+        }
+        if (currentUser.role === 'admin') {
+          navButtons += `<button class="nav-btn" onclick="showNavSection('admin')" data-i18n="nav.admin">Approvals</button>`;
+        }
+        navButtons += `<button class="nav-btn" onclick="showNavSection('dashboard')" data-i18n="nav.dashboard">Dashboard</button>`;
+        navMenu.innerHTML = navButtons;
+
+        showSection('discover');
+        await renderDiscoverEvents();
+        if (currentUser.role === 'organizer') {
+          await renderOrganizerEvents();
+        }
+        if (currentUser.role === 'admin') {
+          await updateAdminPanel();
+        }
+        await updateDashboard();
+      } else {
+        navMenu.innerHTML = '';
+        userArea.innerHTML = `
+          <button class="btn-secondary btn-small" onclick="showLoginModal()" data-i18n="auth.login">Login</button>
+          <button class="btn-primary btn-small" onclick="showRegisterModal()" data-i18n="auth.register">Register</button>
+        `;
+        showSection('authSection');
+        await renderPublicEvents();
+      }
+
+      applyTranslations();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserFromStorage();
+      // Load translations first, then update UI
+      loadTranslations(currentLang).then(() => {
+        updateUI();
+      });
+    });
+  </script>
+
+</body>
+
+</html>
